@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bursa Daily Dashboard</title>
+<style>
+:root{--bg:#0e1014;--card:#171a21;--line:#262b35;--txt:#e9ebef;--mut:#8b92a0;--bull:#22c55e;--bear:#ef4444;--acc:#5b8cff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:24px;margin:0}.sub{color:var(--mut);font-size:13px;margin:4px 0 24px}
+h2{font-size:17px;margin:34px 0 4px;display:flex;align-items:center;gap:10px}
+.pill{font-size:12px;background:var(--line);color:var(--mut);padding:2px 9px;border-radius:99px;font-weight:500}
+.note{color:var(--mut);font-size:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;border-top:4px solid var(--line)}
+.card.BULL{border-top-color:var(--bull)}.card.BEAR{border-top-color:var(--bear)}
+.iname{font-size:13px;color:var(--mut)}.state{font-size:30px;font-weight:800;margin:6px 0 2px;letter-spacing:.02em}
+.BULL .state{color:var(--bull)}.BEAR .state{color:var(--bear)}
+.kv{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.kv b{color:var(--txt);font-weight:500}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:500;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+td a{color:var(--acc);text-decoration:none;font-weight:600}.co{color:var(--mut);font-size:12px}
+.up{color:var(--bull)}.dn{color:var(--bear)}.empty{padding:22px;text-align:center;color:var(--mut)}
+input{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 10px;font-size:13px;width:220px;margin-left:auto}
+</style></head><body><div class="wrap">
+<h1>Bursa Daily Dashboard</h1><div class="sub" id="upd">Loading…</div>
+
+<h2>Market regime <span class="pill">Weekly EMA20 vs EMA50</span></h2>
+<div class="note">BULL = weekly EMA20 above EMA50. BEAR = below.</div>
+<div class="grid" id="idx"></div>
+
+<h2>Golden cross today <span class="pill" id="gcN">0</span><input placeholder="Filter code / name / sector" oninput="flt('gc',this.value)"></h2>
+<div class="note">Daily EMA20 crossed above EMA50 today.</div>
+<div class="tbl" id="gc"></div>
+
+<h2>Bottom fishing today <span class="pill" id="bfN">0</span><input placeholder="Filter code / name / sector" oninput="flt('bf',this.value)"></h2>
+<div class="note" id="bfNote">Daily RSI(14) crossed back above 30 today, price still below EMA50.</div>
+<div class="tbl" id="bf"></div>
+
+<p class="note" style="margin-top:36px">Data: TradingView / Yahoo Finance, end of day. For research only, not investment advice.</p>
+</div>
+<script>
+const f=(x,n=2)=>x==null?'—':Number(x).toLocaleString('en-MY',{minimumFractionDigits:n,maximumFractionDigits:n});
+const COLS=[['code','Stock'],['sector','Sector'],['close','Close'],['chg_pct','Chg %'],['volume','Volume'],['vol_ratio','Vol x30D'],['ema20','EMA20'],['ema50','EMA50'],['rsi','RSI'],['mcap_m','Mkt cap (RM m)']];
+const store={},sortState={};
+function render(id){
+ const {rows,q}=store[id];const qq=(q||'').toLowerCase();
+ const r=rows.filter(s=>!qq||[s.code,s.company,s.sector].join(' ').toLowerCase().includes(qq));
+ const el=document.getElementById(id);
+ if(!r.length){el.innerHTML='<div class="empty">No stocks today.</div>';return}
+ el.innerHTML='<table><tr>'+COLS.map(([k,l])=>`<th onclick="srt('${id}','${k}')">${l}</th>`).join('')+'</tr>'+
+ r.map(s=>`<tr><td><a target="_blank" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s.symbol)}">${s.code}</a><div class="co">${s.company||''}</div></td>
+ <td>${s.sector||'—'}</td><td>${f(s.close,3)}</td><td class="${s.chg_pct>=0?'up':'dn'}">${s.chg_pct>=0?'+':''}${f(s.chg_pct)}</td>
+ <td>${f(s.volume,0)}</td><td>${f(s.vol_ratio)}</td><td>${f(s.ema20,3)}</td><td>${f(s.ema50,3)}</td><td>${f(s.rsi,1)}</td><td>${f(s.mcap_m,0)}</td></tr>`).join('')+'</table>';
+}
+function srt(id,k){const d=sortState[id+k]=!sortState[id+k];store[id].rows.sort((a,b)=>{const x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*(d?-1:1)});render(id)}
+function flt(id,q){store[id].q=q;render(id)}
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
+ document.getElementById('upd').textContent='Updated '+d.updated;
+ document.getElementById('idx').innerHTML=d.indices.map(i=>`<div class="card ${i.state}"><div class="iname">${i.name}</div><div class="state">${i.state}</div>
+  <div class="kv">Close<b>${f(i.close)}</b></div><div class="kv">EMA20 (W)<b>${f(i.ema20_w)}</b></div>
+  <div class="kv">EMA50 (W)<b>${f(i.ema50_w)}</b></div><div class="kv">EMA20 vs EMA50<b>${i.gap_pct>=0?'+':''}${f(i.gap_pct)}%</b></div></div>`).join('')||'<div class="empty">No data yet.</div>';
+ if(d.settings)document.getElementById('bfNote').textContent=`Daily RSI(14) crossed back above ${d.settings.rsi_level} today, price still below EMA50.`;
+ store.gc={rows:d.golden_cross};store.bf={rows:d.bottom_fishing};
+ document.getElementById('gcN').textContent=d.golden_cross.length;document.getElementById('bfN').textContent=d.bottom_fishing.length;
+ render('gc');render('bf');
+}).catch(()=>document.getElementById('upd').textContent='Could not load data.json');
+</script></body></html>
