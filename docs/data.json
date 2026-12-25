@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 19:05 MYT",
+ "updated": "2026-12-25 18:58 MYT",
  "indices": [
   {
    "name": "FBM KLCI",
@@ -42,7 +42,7 @@
    "ema20": 1.248,
    "ema50": 1.247,
    "rsi": 52.0,
-   "mcap_m": 3131.0
+   "mcap_m": 3156.0
   },
   {
    "symbol": "MYX:NAIM",
@@ -56,7 +56,7 @@
    "ema20": 0.655,
    "ema50": 0.655,
    "rsi": 68.7,
-   "mcap_m": 346.0
+   "mcap_m": 358.0
   },
   {
    "symbol": "MYX:LEFORM",
@@ -70,7 +70,7 @@
    "ema20": 0.165,
    "ema50": 0.165,
    "rsi": 61.7,
-   "mcap_m": 269.0
+   "mcap_m": 277.0
   },
   {
    "symbol": "MYX:HOCKSOON",
@@ -98,7 +98,7 @@
    "ema20": 0.149,
    "ema50": 0.148,
    "rsi": 64.9,
-   "mcap_m": 124.0
+   "mcap_m": 128.0
   }
  ],
  "bottom_fishing": [
@@ -114,7 +114,7 @@
    "ema20": 2.063,
    "ema50": 2.288,
    "rsi": 33.4,
-   "mcap_m": 8379.0
+   "mcap_m": 8510.0
   },
   {
    "symbol": "MYX:HAPSENG",
@@ -128,7 +128,7 @@
    "ema20": 2.215,
    "ema50": 2.359,
    "rsi": 30.7,
-   "mcap_m": 5353.0
+   "mcap_m": 5378.0
   },
   {
    "symbol": "MYX:SCIENTX",
@@ -142,7 +142,7 @@
    "ema20": 3.17,
    "ema50": 3.319,
    "rsi": 32.6,
-   "mcap_m": 4700.0
+   "mcap_m": 4747.0
   },
   {
    "symbol": "MYX:TMK",
@@ -156,7 +156,7 @@
    "ema20": 2.846,
    "ema50": 2.915,
    "rsi": 33.4,
-   "mcap_m": 2600.0
+   "mcap_m": 2650.0
   },
   {
    "symbol": "MYX:PMBTECH",
@@ -170,7 +170,7 @@
    "ema20": 1.336,
    "ema50": 1.43,
    "rsi": 34.9,
-   "mcap_m": 2336.0
+   "mcap_m": 2392.0
   },
   {
    "symbol": "MYX:SUPERMX",
@@ -184,7 +184,7 @@
    "ema20": 0.355,
    "ema50": 0.38,
    "rsi": 35.5,
-   "mcap_m": 994.0
+   "mcap_m": 1024.0
   },
   {
    "symbol": "MYX:BAT",
@@ -198,7 +198,7 @@
    "ema20": 3.094,
    "ema50": 3.411,
    "rsi": 31.4,
-   "mcap_m": 851.0
+   "mcap_m": 857.0
   },
   {
    "symbol": "MYX:VANTNRG",
@@ -212,7 +212,7 @@
    "ema20": 0.236,
    "ema50": 0.258,
    "rsi": 32.0,
-   "mcap_m": 510.0
+   "mcap_m": 521.0
   },
   {
    "symbol": "MYX:KOBAY",
@@ -226,7 +226,7 @@
    "ema20": 1.673,
    "ema50": 1.856,
    "rsi": 31.4,
-   "mcap_m": 483.0
+   "mcap_m": 490.0
   },
   {
    "symbol": "MYX:HARNLEN",
@@ -240,7 +240,7 @@
    "ema20": 0.409,
    "ema50": 0.433,
    "rsi": 33.9,
-   "mcap_m": 250.0
+   "mcap_m": 257.0
   }
  ],
  "settings": {
@@ -249,6 +249,33 @@
   "rsi_level": 30
  },
  "history": [
+  {
+   "date": "2026-12-25",
+   "regime": {
+    "FBM KLCI": "BEAR",
+    "FBM 100": "BEAR",
+    "FBM Small Cap": "BEAR"
+   },
+   "golden_cross": [
+    "MTTSL",
+    "NAIM",
+    "LEFORM",
+    "HOCKSOON",
+    "GADANG"
+   ],
+   "bottom_fishing": [
+    "KPJ",
+    "HAPSENG",
+    "SCIENTX",
+    "TMK",
+    "PMBTECH",
+    "SUPERMX",
+    "BAT",
+    "VANTNRG",
+    "KOBAY",
+    "HARNLEN"
+   ]
+  },
   {
    "date": "2026-12-24",
    "regime": {
