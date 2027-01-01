@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 18:59 MYT",
+ "updated": "2027-01-01 18:58 MYT",
  "indices": [
   {
    "name": "FBM KLCI",
@@ -42,7 +42,7 @@
    "ema20": 10.11,
    "ema50": 10.108,
    "rsi": 66.8,
-   "mcap_m": 124565.0
+   "mcap_m": 126993.0
   },
   {
    "symbol": "MYX:KLK",
@@ -56,7 +56,7 @@
    "ema20": 21.042,
    "ema50": 21.037,
    "rsi": 57.6,
-   "mcap_m": 23886.0
+   "mcap_m": 23931.0
   },
   {
    "symbol": "MYX:VERSATL",
@@ -70,7 +70,7 @@
    "ema20": 0.812,
    "ema50": 0.809,
    "rsi": 63.1,
-   "mcap_m": 227.0
+   "mcap_m": 249.0
   },
   {
    "symbol": "MYX:PBSB",
@@ -100,7 +100,7 @@
    "ema20": 0.231,
    "ema50": 0.252,
    "rsi": 36.7,
-   "mcap_m": 510.0
+   "mcap_m": 521.0
   },
   {
    "symbol": "MYX:EMCC",
@@ -114,7 +114,7 @@
    "ema20": 0.288,
    "ema50": 0.302,
    "rsi": 54.6,
-   "mcap_m": 315.0
+   "mcap_m": 332.0
   },
   {
    "symbol": "MYX:SUNVIEW",
@@ -128,7 +128,7 @@
    "ema20": 0.398,
    "ema50": 0.403,
    "rsi": 32.4,
-   "mcap_m": 228.0
+   "mcap_m": 231.0
   },
   {
    "symbol": "MYX:GTA",
@@ -142,7 +142,7 @@
    "ema20": 0.202,
    "ema50": 0.225,
    "rsi": 30.1,
-   "mcap_m": 220.0
+   "mcap_m": 226.0
   },
   {
    "symbol": "MYX:DUTALND",
@@ -156,7 +156,7 @@
    "ema20": 0.265,
    "ema50": 0.27,
    "rsi": 48.8,
-   "mcap_m": 208.0
+   "mcap_m": 221.0
   },
   {
    "symbol": "MYX:RGTBHD",
@@ -170,7 +170,7 @@
    "ema20": 0.393,
    "ema50": 0.408,
    "rsi": 49.8,
-   "mcap_m": 127.0
+   "mcap_m": 141.0
   }
  ],
  "settings": {
@@ -179,6 +179,28 @@
   "rsi_level": 30
  },
  "history": [
+  {
+   "date": "2027-01-01",
+   "regime": {
+    "FBM KLCI": "BEAR",
+    "FBM 100": "BEAR",
+    "FBM Small Cap": "BEAR"
+   },
+   "golden_cross": [
+    "MAYBANK",
+    "KLK",
+    "VERSATL",
+    "PBSB"
+   ],
+   "bottom_fishing": [
+    "VANTNRG",
+    "EMCC",
+    "SUNVIEW",
+    "GTA",
+    "DUTALND",
+    "RGTBHD"
+   ]
+  },
   {
    "date": "2026-12-31",
    "regime": {
